@@ -1,0 +1,39 @@
+﻿<Page x:Class="EmploymentHelpSystem.Views.StatisticsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:oxy="http://oxyplot.org/wpf"
+       Title="Статистика">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="10">
+            <!-- Панель фильтров -->
+            <WrapPanel HorizontalAlignment="Center" Margin="0,0,0,10">
+                <TextBlock Text="Специальность:" VerticalAlignment="Center" Margin="5"/>
+                <ComboBox x:Name="cmbSpecialty" Width="200" Margin="5" 
+                          SelectionChanged="CmbSpecialty_SelectionChanged"/>
+                <TextBlock Text="Год:" VerticalAlignment="Center" Margin="5"/>
+                <ComboBox x:Name="cmbYear" Width="100" Margin="5" 
+                          SelectionChanged="CmbYear_SelectionChanged"/>
+                <Button x:Name="btnExport" Content="Экспорт отчёта" Margin="10,5" 
+                        Click="BtnExport_Click" Background="#FF8F00" Foreground="White" 
+                        Padding="10,5" Cursor="Hand"/>
+            </WrapPanel>
+
+            <!-- Два графика: располагаются в ряд, при нехватке ширины переносятся вниз -->
+            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Border BorderBrush="LightGray" BorderThickness="1" Margin="5" 
+                        CornerRadius="8" Width="400" Height="300">
+                    <oxy:PlotView x:Name="plotStatus" Model="{Binding StatusModel}"/>
+                </Border>
+                <Border BorderBrush="LightGray" BorderThickness="1" Margin="5" 
+                        CornerRadius="8" Width="400" Height="300">
+                    <oxy:PlotView x:Name="plotSpecialty" Model="{Binding SpecialtyModel}"/>
+                </Border>
+            </WrapPanel>
+
+            <!-- График динамики -->
+            <Border BorderBrush="LightGray" BorderThickness="1" Margin="5" CornerRadius="8">
+                <oxy:PlotView x:Name="plotDynamics" Model="{Binding DynamicsModel}" Height="250"/>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
